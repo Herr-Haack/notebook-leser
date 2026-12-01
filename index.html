@@ -312,6 +312,8 @@ function buildPage(text,imgs){
   for(const el of svg.querySelectorAll('[animationType]'))if(/fade\s*out/i.test(el.getAttribute('animationType')))el.setAttribute('class',((el.getAttribute('class')||'')+' fo').trim());
   // Widgets: nur das eingebettete Standbild behalten
   for(const g of svg.querySelectorAll('g.html,g[class="html"]'))g.removeAttributeNS(XL,'href');
+  // Linien/Bögen ohne Füllangabe: SMART füllt sie nicht, SVG würde sie schwarz füllen
+  for(const el of svg.querySelectorAll('path,polyline,line'))if(!el.closest('marker')&&!el.hasAttribute('fill')&&!/fill\s*:/.test(el.getAttribute('style')||''))el.setAttribute('fill','none');
   // Ausgeblendete Objekte
   svg.querySelectorAll('[visible="0"]').forEach(n=>n.setAttribute('display','none'));
   // Tabellen: verschachtelte <svg class="cell"> in Rechtecke umbauen

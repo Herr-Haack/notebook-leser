@@ -315,7 +315,8 @@ function buildPage(text,imgs){
   // Ausgeblendete Objekte
   svg.querySelectorAll('[visible="0"]').forEach(n=>n.setAttribute('display','none'));
   // Tabellen: verschachtelte <svg class="cell"> in Rechtecke umbauen
-  for(const t of [...svg.querySelectorAll('g')].filter(g=>g.getAttribute('class')==='table')){
+  // (Klasse als Wort prüfen: verschiebbare/animierte Tabellen heißen z. B. "table mv")
+  for(const t of [...svg.querySelectorAll('g')].filter(g=>(g.getAttribute('class')||'').split(/\s+/).includes('table'))){
     const set=[...t.children].find(c=>c.localName==='st_tableset');
     const stroke=set?.getAttribute('stroke')||'#000',sw=set?.getAttribute('stroke-width')||'1',dfill=set?.getAttribute('st_cellfill')||'none';
     const shades=[];

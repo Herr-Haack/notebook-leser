@@ -4,6 +4,12 @@ Web-App zum **Lesen von SMART-Notebook-Dateien (.notebook)** im Browser – vor 
 
 Stand: 1. Dezember 2026 – funktionsfähiger Prototyp in **einer einzigen Datei `index.html`** (HTML + CSS + JS, keine Bibliotheken, kein Build-Schritt).
 
+## Stand Veröffentlichung
+
+- Repository: `Herr-Haack/notebook-leser` (öffentlich), Zweig `main`. GitHub Pages aus `main` / Wurzel: https://herr-haack.github.io/notebook-leser/
+- PWA: `manifest.webmanifest`, `icons/` (per System.Drawing erzeugt), `sw.js` (App-Dateien network-first mit `cache: 'no-cache'`, Google Fonts cache-first). Bei Änderungen an der Dateiliste `VERSION` in `sw.js` erhöhen.
+- Git/gh per winget installiert, gh angemeldet als Herr-Haack; Commits mit der noreply-Adresse.
+
 ## Ziele für Claude Code
 
 1. Projekt in ein eigenes GitHub-Repository übernehmen (Vorschlag: `Herr-Haack/notebook-leser`).

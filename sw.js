@@ -1,7 +1,7 @@
 /* Service Worker des Notebook-Lesers: macht die App offline nutzbar.
    App-Dateien: erst Netz (damit Updates sofort ankommen), sonst Cache.
    Schrift von Google Fonts: erst Cache, sonst Netz. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP_CACHE = 'notebook-leser-app-' + VERSION;
 const FONT_CACHE = 'notebook-leser-fonts';
 const APP_FILES = [
@@ -46,8 +46,9 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(APP_CACHE);
     try {
-      const res = await fetch(req);
-      if (res.ok) c.put(req, res.clone());
+      // no-cache: beim Server nachfragen (304 ist billig), damit Updates sofort ankommen
+      const res = await fetch(req, { cache: 'no-cache' });
+      if (res.ok && !url.search) c.put(req, res.clone());
       return res;
     } catch (err) {
       const hit = await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' && await c.match('./index.html'));

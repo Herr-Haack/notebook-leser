@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notebook-Leser</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#173029">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Notebook">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -639,6 +647,10 @@ for(const ev of ['dragleave','drop'])document.addEventListener(ev,e=>{e.preventD
 document.addEventListener('drop',e=>{const f=e.dataTransfer?.files?.[0];if(f)openFile(f)});
 showEmpty();
 }
+</script>
+<script>
+/* Offline-Nutzung (PWA) */
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
